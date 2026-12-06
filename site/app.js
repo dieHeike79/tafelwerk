@@ -16,8 +16,9 @@
     // extern = großer Preis, intern = klein darunter. Preise wie "1,90"; leer = ohne Preis.
     // Gilt der Preis je Menge, das in den Namen schreiben, z. B. "Salat vom Büfett (je 100 g)".
     printExtras: [
-      { de: "Salat vom Büfett", en: "Salad from the buffet", intern: "", extern: "" },
-      { de: "Dessert", en: "Dessert", intern: "", extern: "" },
+      { de: "Salatteller", en: "Salad plate", intern: "5,90 €", extern: "7,90 €" },
+      { de: "Beilagenschale", en: "Side dish plate", intern: "3,90 €", extern: "4,50 €" },
+      { de: "Dessert", en: "Dessert", intern: "2,00 €", extern: "2,30 €" },
     ],
   };
 
