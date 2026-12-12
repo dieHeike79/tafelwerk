@@ -97,10 +97,16 @@ Sollen Entwürfe nicht einsehbar sein, zwei Tabellenblätter verwenden:
 
 1. Repo anlegen, Code auf `main` pushen.
 2. *Settings → Pages → Source: GitHub Actions*.
-3. Eigene Domain `cafeteria.dieheike.de`: beim Domain-Anbieter einen DNS-Eintrag **CNAME** `cafeteria` →
-   `<github-user>.github.io` setzen (ohne Pfad, ohne `https://`). Dann *Settings → Pages → Custom domain*
-   `cafeteria.dieheike.de` eintragen und, sobald das Zertifikat bereit ist (kann einige Minuten dauern),
-   *Enforce HTTPS* aktivieren. Die Datei `site/CNAME` hält den Domainnamen im Repo fest.
+3. Eigene Domain `www.tafelwerk-leipzig.de` (DNS bei Strato, *Domains → Domainverwaltung → Zahnrad*):
+   - Zuerst bei GitHub *Settings → Pages → Custom domain* `www.tafelwerk-leipzig.de` eintragen.
+   - Subdomain `www`: **CNAME** → `dieheike79.github.io` (ohne Pfad, ohne `https://`).
+   - Hauptdomain `tafelwerk-leipzig.de`: **A-Record** `185.199.108.153` (weitere: `.109.153`, `.110.153`, `.111.153`)
+     und **AAAA-Record** `2606:50c0:8000::153` (weitere: `8001`, `8002`, `8003`). Dann leitet GitHub
+     `tafelwerk-leipzig.de` automatisch auf `www.tafelwerk-leipzig.de` weiter.
+   - MX-, SPF- und DKIM-Einträge (E-Mail) nicht anfassen.
+   - Sobald GitHub „DNS check successful" meldet, *Enforce HTTPS* aktivieren. Die Datei `site/CNAME` hält den Domainnamen im Repo fest.
+   - Die frühere Adresse `cafeteria.dieheike.de` wird nicht mehr genutzt: ihren CNAME-Eintrag beim Anbieter von dieheike.de löschen
+     (ein verwaister CNAME auf github.io könnte sonst von Fremden übernommen werden).
 4. Empfohlen: Domain in den GitHub-Kontoeinstellungen verifizieren.
 
 ## Noch offen
